@@ -23,18 +23,26 @@
 
         <div class="col-md-6 PanelDerecho">
             <h3>Iniciar sesion</h3>
-            <form>
+
+            <div th:if="${param.error}" class="alert alert-danger w-100" style="max-width:500px">
+                Usuario o contraseña incorrectos.
+            </div>
+            <div th:if="${param.logout}" class="alert alert-success w-100" style="max-width:500px">
+                Sesión cerrada correctamente.
+            </div>
+
+            <form th:action="@{/login}" method="post">
                 <div class="mb-3">
                     <label>Usuario</label>
-                    <input type="text" class="form-control">
+                    <input type="text" name="username" class="form-control" required autofocus>
                 </div>
 
                 <div class="mb-3">
                     <label>Contraseña</label>
-                    <input type="password" class="form-control">
+                    <input type="password" name="password" class="form-control" required>
                 </div>
 
-                <a th:href="@{/home}" class="btn btn-primary w-100 mt-2">Iniciar sesión</a>
+                <button type="submit" class="btn btn-primary w-100 mt-2">Iniciar sesión</button>
             </form>
         </div>
     </div>

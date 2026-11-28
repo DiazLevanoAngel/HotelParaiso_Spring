@@ -31,6 +31,11 @@ public class PaginaController {
     }
 
     @GetMapping("/")
+    public String raiz() {
+        return "redirect:/home";
+    }
+
+    @GetMapping("/login")
     public String login() {
         return "paginas/login";
     }
