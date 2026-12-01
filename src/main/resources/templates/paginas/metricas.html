@@ -78,10 +78,10 @@
                     <div class="col-12 col-lg-6">
                         <article class="card metric-card h-100">
                             <div class="card-body">
-                                <h3 class="h5">Tarifa promedio por noche</h3>
-                                <p class="metric-description">Precio promedio por noche (S/.)</p>
+                                <h3 class="h5">Estadía promedio</h3>
+                                <p class="metric-description">Promedio de noches por reserva, según las reservas con check-in en la semana. Un valor de 0 indica que no hubo reservas.</p>
                                 <div class="line-chart">
-                                    <canvas id="tarifaPromedioChart" aria-label="Tarifa promedio por noche semanal"></canvas>
+                                    <canvas id="estadiaPromedioChart" aria-label="Estadía promedio semanal"></canvas>
                                 </div>
                             </div>
                         </article>
@@ -102,7 +102,7 @@
     const ingresos = /*[[${ingresosMensuales}]]*/ [];
     const reservas = /*[[${reservasMensuales}]]*/ [];
     const cancelaciones = /*[[${cancelacionesMensuales}]]*/ [];
-    const tarifaPromedio = /*[[${tarifaPromedioSemanal}]]*/ [];
+    const estadiaPromedio = /*[[${estadiaPromedioSemanal}]]*/ [];
 
     const opciones = {
         responsive: true,
@@ -151,7 +151,7 @@
     crearGrafico('ingresosChart', ingresos, '#198754', 'Ingresos', false);
     crearGrafico('reservasChart', reservas, '#fd7e14', 'Reservas', false);
     crearGrafico('cancelacionesChart', cancelaciones, '#dc3545', 'Cancelaciones', false);
-    crearGrafico('tarifaPromedioChart', tarifaPromedio, '#6f42c1', 'Tarifa promedio', false);
+    crearGrafico('estadiaPromedioChart', estadiaPromedio, '#20c997', 'Estadía promedio', false);
 </script>
 </body>
 </html>
