@@ -45,6 +45,7 @@ public class MetricasService {
         List<Double> ingresos = new ArrayList<>();
         List<Long> reservasMensuales = new ArrayList<>();
         List<Long> cancelaciones = new ArrayList<>();
+        List<Double> tarifaPromedio = new ArrayList<>();
 
         LocalDate inicioSemanaActual = LocalDate.now()
                 .with(java.time.temporal.TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
@@ -56,9 +57,10 @@ public class MetricasService {
             ingresos.add(calcularIngresos(inicioSemana, finSemana, pagos));
             reservasMensuales.add(contarReservas(inicioSemana, finSemana, reservas));
             cancelaciones.add(contarCancelaciones(inicioSemana, finSemana, reservas));
+            tarifaPromedio.add(calcularTarifaPromedio(inicioSemana, finSemana, reservas));
         }
 
-        return new Metricas(etiquetas, ocupacion, ingresos, reservasMensuales, cancelaciones);
+        return new Metricas(etiquetas, ocupacion, ingresos, reservasMensuales, cancelaciones, tarifaPromedio);
     }
 
     private double calcularOcupacion(LocalDate inicioSemana, LocalDate finSemana,
@@ -116,6 +118,30 @@ public class MetricasService {
                         && !reserva.getFechaCancelacion().isBefore(inicioSemana)
                         && reserva.getFechaCancelacion().isBefore(finSemana))
                 .count();
+    }
+
+    private double calcularTarifaPromedio(LocalDate inicioSemana, LocalDate finSemana,
+                                          List<ReservaEntity> reservas) {
+        double montoTotal = 0;
+        long nochesTotales = 0;
+
+        for (ReservaEntity reserva : reservas) {
+            if (!Boolean.TRUE.equals(reserva.getActivo())
+                    || "Cancelada".equals(reserva.getEstadoReserva())
+                    || reserva.getCheckIn() == null || reserva.getCheckOut() == null
+                    || reserva.getMonto() == null
+                    || reserva.getCheckIn().isBefore(inicioSemana)
+                    || !reserva.getCheckIn().isBefore(finSemana)) {
+                continue;
+            }
+            nochesTotales += ChronoUnit.DAYS.between(reserva.getCheckIn(), reserva.getCheckOut());
+            montoTotal += reserva.getMonto();
+        }
+
+        if (nochesTotales == 0) {
+            return 0;
+        }
+        return redondear(montoTotal / nochesTotales);
     }
 
     private double redondear(double valor) {
