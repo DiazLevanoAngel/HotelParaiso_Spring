@@ -58,6 +58,7 @@ public class PaginaController {
         model.addAttribute("ingresosMensuales", metricas.getIngresos());
         model.addAttribute("reservasMensuales", metricas.getReservas());
         model.addAttribute("cancelacionesMensuales", metricas.getCancelaciones());
+        model.addAttribute("tarifaPromedioSemanal", metricas.getTarifaPromedio());
         return "paginas/metricas";
     }
 
